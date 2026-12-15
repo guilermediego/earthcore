@@ -4,5 +4,11 @@
   "message.earthcore.empty": "Nenhum fragmento ainda.",
   "item.earthcore.magma_heart": "Coração de Magma",
   "block.earthcore.ore_synthesizer": "Sintetizador de Minério",
-  "message.earthcore.synth_empty": "Vazio. Coloque Fragmentos do Núcleo nele."
+  "message.earthcore.synth_empty": "Vazio. Coloque Fragmentos do Núcleo nele.",
+  "item.earthcore.speed_upgrade": "Upgrade de Velocidade",
+  "item.earthcore.production_upgrade": "Upgrade de Produção",
+  "message.earthcore.upgrades": "Velocidade %1$s/%3$s | Produção %2$s/%3$s",
+  "message.earthcore.upgrade_max": "Esse upgrade já está no máximo.",
+  "message.earthcore.upgrades_removed": "Upgrades devolvidos.",
+  "message.earthcore.upgrades_none": "Nenhum upgrade instalado."
 }

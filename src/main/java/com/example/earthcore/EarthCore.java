@@ -39,6 +39,8 @@ public class EarthCore {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.CORE_SHARD.get());
             event.accept(ModItems.MAGMA_HEART.get());
+            event.accept(ModItems.SPEED_UPGRADE.get());
+            event.accept(ModItems.PRODUCTION_UPGRADE.get());
         }
     }
 }

@@ -4,5 +4,11 @@
   "message.earthcore.empty": "No shards yet.",
   "item.earthcore.magma_heart": "Magma Heart",
   "block.earthcore.ore_synthesizer": "Ore Synthesizer",
-  "message.earthcore.synth_empty": "Empty. Insert Core Shards into it."
+  "message.earthcore.synth_empty": "Empty. Insert Core Shards into it.",
+  "item.earthcore.speed_upgrade": "Speed Upgrade",
+  "item.earthcore.production_upgrade": "Production Upgrade",
+  "message.earthcore.upgrades": "Speed %1$s/%3$s | Production %2$s/%3$s",
+  "message.earthcore.upgrade_max": "That upgrade is already maxed.",
+  "message.earthcore.upgrades_removed": "Upgrades returned.",
+  "message.earthcore.upgrades_none": "No upgrades installed."
 }

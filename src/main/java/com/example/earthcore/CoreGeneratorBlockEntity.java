@@ -3,6 +3,7 @@ package com.example.earthcore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -10,9 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class CoreGeneratorBlockEntity extends BlockEntity {
+public class CoreGeneratorBlockEntity extends BlockEntity implements UpgradeableMachine {
     // Funciona em qualquer altura, sempre no mesmo ritmo.
-    private static final int INTERVAL = 200; // ticks (10s) por fragmento
+    private static final int BASE_INTERVAL = 200; // ticks (10s) por fragmento
 
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
@@ -32,6 +33,7 @@ public class CoreGeneratorBlockEntity extends BlockEntity {
     };
 
     private int progress;
+    private final Upgrades upgrades = new Upgrades();
 
     public CoreGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CORE_GENERATOR.get(), pos, state);
@@ -53,11 +55,22 @@ public class CoreGeneratorBlockEntity extends BlockEntity {
         }
 
         be.progress++;
-        if (be.progress >= INTERVAL) {
+        if (be.progress >= be.upgrades.scaleTicks(BASE_INTERVAL)) {
             be.progress = 0;
-            be.inventory.setStackInSlot(0, new ItemStack(ModItems.CORE_SHARD.get(), current.getCount() + 1));
+            int amount = be.upgrades.rollExtra(level.random) ? 2 : 1;
+            be.inventory.setStackInSlot(0, new ItemStack(ModItems.CORE_SHARD.get(), Math.min(max, current.getCount() + amount)));
         }
         be.setChanged();
+    }
+
+    @Override
+    public Upgrades getUpgrades() {
+        return upgrades;
+    }
+
+    public void dropContents(Level level, BlockPos pos) {
+        Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), inventory.getStackInSlot(0));
+        upgrades.drop(level, pos);
     }
 
     @Override
@@ -65,6 +78,7 @@ public class CoreGeneratorBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.put("Inventory", inventory.serializeNBT(registries));
         tag.putInt("Progress", progress);
+        upgrades.save(tag);
     }
 
     @Override
@@ -72,5 +86,6 @@ public class CoreGeneratorBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         progress = tag.getInt("Progress");
+        upgrades.load(tag);
     }
 }

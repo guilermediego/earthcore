@@ -20,7 +20,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class OreSynthesizerBlockEntity extends BlockEntity {
+public class OreSynthesizerBlockEntity extends BlockEntity implements UpgradeableMachine {
     private static final int PROCESS_TIME = 100; // ticks (5s) por fragmento
     private static final int ROLL_ATTEMPTS = 8;
     private static final ResourceKey<LootTable> ORE_TABLE = ResourceKey.create(
@@ -56,10 +56,16 @@ public class OreSynthesizerBlockEntity extends BlockEntity {
     };
 
     private int progress;
+    private final Upgrades upgrades = new Upgrades();
     private ItemStack pending = ItemStack.EMPTY; // minério já sorteado esperando espaço na saída
 
     public OreSynthesizerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ORE_SYNTHESIZER.get(), pos, state);
+    }
+
+    @Override
+    public Upgrades getUpgrades() {
+        return upgrades;
     }
 
     public IItemHandler getAutomationHandler() { return automation; }
@@ -83,6 +89,7 @@ public class OreSynthesizerBlockEntity extends BlockEntity {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), output.getStackInSlot(i));
         }
         Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), pending);
+        upgrades.drop(level, pos);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, OreSynthesizerBlockEntity be) {
@@ -95,7 +102,7 @@ public class OreSynthesizerBlockEntity extends BlockEntity {
                 return;
             }
             be.progress++;
-            if (be.progress < PROCESS_TIME) {
+            if (be.progress < be.upgrades.scaleTicks(PROCESS_TIME)) {
                 return;
             }
             be.progress = 0;
@@ -104,6 +111,9 @@ public class OreSynthesizerBlockEntity extends BlockEntity {
                 return; // nada disponível na tabela: não gasta o fragmento
             }
             be.input.extractItem(0, 1, false);
+            if (be.upgrades.rollExtra(level.random) && rolled.getCount() < rolled.getMaxStackSize()) {
+                rolled.grow(1);
+            }
             be.pending = rolled;
         }
         be.pending = ItemHandlerHelper.insertItemStacked(be.output, be.pending, false);
@@ -131,6 +141,7 @@ public class OreSynthesizerBlockEntity extends BlockEntity {
         tag.put("Output", output.serializeNBT(registries));
         tag.put("Pending", pending.saveOptional(registries));
         tag.putInt("Progress", progress);
+        upgrades.save(tag);
     }
 
     @Override
@@ -140,5 +151,6 @@ public class OreSynthesizerBlockEntity extends BlockEntity {
         output.deserializeNBT(registries, tag.getCompound("Output"));
         pending = ItemStack.parseOptional(registries, tag.getCompound("Pending"));
         progress = tag.getInt("Progress");
+        upgrades.load(tag);
     }
 }

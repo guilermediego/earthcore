@@ -51,6 +51,12 @@ public class OreSynthesizerBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
+        if (Upgrades.isUpgrade(stack)) {
+            if (!level.isClientSide) {
+                Upgrades.useUpgradeItem(level.getBlockEntity(pos), stack, player);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!stack.is(ModItems.CORE_SHARD.get())) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -75,6 +81,10 @@ public class OreSynthesizerBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
+        }
+        if (player.isShiftKeyDown()) {
+            Upgrades.handleSneak(level.getBlockEntity(pos), player);
+            return InteractionResult.CONSUME;
         }
         if (level.getBlockEntity(pos) instanceof OreSynthesizerBlockEntity be) {
             if (be.giveOutputTo(player)) {
