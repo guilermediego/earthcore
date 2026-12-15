@@ -17,6 +17,9 @@ public class ModItems {
     public static final DeferredItem<Item> CORE_SHARD =
             ITEMS.registerSimpleItem("core_shard", new Item.Properties().fireResistant());
 
+    public static final DeferredItem<Item> ABRASIVE =
+            ITEMS.registerSimpleItem("abrasive");
+
     public static final DeferredItem<Item> SPEED_UPGRADE =
             ITEMS.registerSimpleItem("speed_upgrade");
 

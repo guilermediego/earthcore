@@ -15,6 +15,7 @@ public class EarthCore {
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModMenus.MENUS.register(modBus);
         modBus.addListener(this::registerCapabilities);
         modBus.addListener(this::addCreative);
     }
@@ -29,6 +30,14 @@ public class EarthCore {
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.ORE_SYNTHESIZER.get(),
                 (be, side) -> be.getAutomationHandler());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.ORE_SYNTHESIZER.get(),
+                (be, side) -> be.getEnergy());
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.ORE_SYNTHESIZER.get(),
+                (be, side) -> be.getTank());
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -39,6 +48,7 @@ public class EarthCore {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.CORE_SHARD.get());
             event.accept(ModItems.MAGMA_HEART.get());
+            event.accept(ModItems.ABRASIVE.get());
             event.accept(ModItems.SPEED_UPGRADE.get());
             event.accept(ModItems.PRODUCTION_UPGRADE.get());
         }

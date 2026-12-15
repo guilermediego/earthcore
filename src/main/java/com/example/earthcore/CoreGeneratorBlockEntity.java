@@ -1,6 +1,9 @@
 package com.example.earthcore;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Containers;
@@ -13,7 +16,8 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 
 public class CoreGeneratorBlockEntity extends BlockEntity implements UpgradeableMachine {
     // Funciona em qualquer altura, sempre no mesmo ritmo.
-    private static final int BASE_INTERVAL = 200; // ticks (10s) por fragmento
+    private static final int BASE_INTERVAL = 200;
+    private static final int ENERGY_OUTPUT = 80; // FE/tick para cada vizinho que aceitar energia // ticks (10s) por fragmento
 
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
@@ -48,6 +52,12 @@ public class CoreGeneratorBlockEntity extends BlockEntity implements Upgradeable
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CoreGeneratorBlockEntity be) {
+        for (Direction dir : Direction.values()) {
+            IEnergyStorage target = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos.relative(dir), dir.getOpposite());
+            if (target != null && target.canReceive()) {
+                target.receiveEnergy(ENERGY_OUTPUT, false);
+            }
+        }
         ItemStack current = be.inventory.getStackInSlot(0);
         int max = ModItems.CORE_SHARD.get().getDefaultMaxStackSize();
         if (current.getCount() >= max) {

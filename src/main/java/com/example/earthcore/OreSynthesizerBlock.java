@@ -2,7 +2,7 @@ package com.example.earthcore;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.fluids.FluidUtil;
 
 public class OreSynthesizerBlock extends BaseEntityBlock {
     public static final MapCodec<OreSynthesizerBlock> CODEC = simpleCodec(OreSynthesizerBlock::new);
@@ -47,7 +48,7 @@ public class OreSynthesizerBlock extends BaseEntityBlock {
                 : createTickerHelper(type, ModBlockEntities.ORE_SYNTHESIZER.get(), OreSynthesizerBlockEntity::serverTick);
     }
 
-    // Clique direito segurando Fragmentos do Núcleo: coloca na máquina.
+    // Segurando item: upgrade, fragmento (atalho) ou balde de água.
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
@@ -57,26 +58,26 @@ public class OreSynthesizerBlock extends BaseEntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (!stack.is(ModItems.CORE_SHARD.get())) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-        if (level.isClientSide) {
-            return ItemInteractionResult.SUCCESS;
-        }
-        if (level.getBlockEntity(pos) instanceof OreSynthesizerBlockEntity be) {
-            ItemStack remainder = be.getInput().insertItem(0, stack.copy(), false);
-            int inserted = stack.getCount() - remainder.getCount();
-            if (inserted > 0) {
-                if (!player.isCreative()) {
-                    stack.shrink(inserted);
+        if (stack.is(ModItems.CORE_SHARD.get())) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof OreSynthesizerBlockEntity be) {
+                ItemStack remainder = be.getInput().insertItem(0, stack.copy(), false);
+                int inserted = stack.getCount() - remainder.getCount();
+                if (inserted > 0) {
+                    if (!player.isCreative()) {
+                        stack.shrink(inserted);
+                    }
+                    level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 0.8f);
                 }
-                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 0.8f);
             }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        return ItemInteractionResult.CONSUME;
+        if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    // Clique direito com a mão vazia: coleta o minério produzido.
+    // Mão vazia: abre a interface. Agachado: devolve os upgrades.
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) {
@@ -86,12 +87,9 @@ public class OreSynthesizerBlock extends BaseEntityBlock {
             Upgrades.handleSneak(level.getBlockEntity(pos), player);
             return InteractionResult.CONSUME;
         }
-        if (level.getBlockEntity(pos) instanceof OreSynthesizerBlockEntity be) {
-            if (be.giveOutputTo(player)) {
-                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 1.0f);
-            } else {
-                player.displayClientMessage(Component.translatable("message.earthcore.synth_empty"), true);
-            }
+        if (player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof OreSynthesizerBlockEntity be) {
+            serverPlayer.openMenu(be, pos);
         }
         return InteractionResult.CONSUME;
     }

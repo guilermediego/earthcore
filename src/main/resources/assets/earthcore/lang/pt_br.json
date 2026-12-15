@@ -10,5 +10,15 @@
   "message.earthcore.upgrades": "Velocidade %1$s/%3$s | Produção %2$s/%3$s",
   "message.earthcore.upgrade_max": "Esse upgrade já está no máximo.",
   "message.earthcore.upgrades_removed": "Upgrades devolvidos.",
-  "message.earthcore.upgrades_none": "Nenhum upgrade instalado."
+  "message.earthcore.upgrades_none": "Nenhum upgrade instalado.",
+  "item.earthcore.abrasive": "Abrasivo",
+  "gui.earthcore.status.0": "Sem fragmentos",
+  "gui.earthcore.status.1": "Trabalhando",
+  "gui.earthcore.status.2": "Sem energia",
+  "gui.earthcore.status.3": "Sem água",
+  "gui.earthcore.status.4": "Sem abrasivo",
+  "gui.earthcore.status.5": "Saída cheia",
+  "gui.earthcore.upgrades_short": "Vel %1$s · Prod %2$s",
+  "gui.earthcore.energy": "%1$s / %2$s FE",
+  "gui.earthcore.water": "Água: %1$s / %2$s mB"
 }

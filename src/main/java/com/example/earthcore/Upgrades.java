@@ -35,6 +35,14 @@ public class Upgrades {
         return false;
     }
 
+    public int speed() {
+        return speed;
+    }
+
+    public int production() {
+        return production;
+    }
+
     public boolean hasAny() {
         return speed > 0 || production > 0;
     }
