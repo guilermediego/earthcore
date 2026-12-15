@@ -1,0 +1,8 @@
+{
+  "block.earthcore.core_generator": "Core Generator",
+  "item.earthcore.core_shard": "Core Shard",
+  "message.earthcore.empty": "No shards yet.",
+  "item.earthcore.magma_heart": "Magma Heart",
+  "block.earthcore.ore_synthesizer": "Ore Synthesizer",
+  "message.earthcore.synth_empty": "Empty. Insert Core Shards into it."
+}

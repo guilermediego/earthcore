@@ -1,0 +1,8 @@
+{
+  "block.earthcore.core_generator": "Gerador do Núcleo",
+  "item.earthcore.core_shard": "Fragmento do Núcleo",
+  "message.earthcore.empty": "Nenhum fragmento ainda.",
+  "item.earthcore.magma_heart": "Coração de Magma",
+  "block.earthcore.ore_synthesizer": "Sintetizador de Minério",
+  "message.earthcore.synth_empty": "Vazio. Coloque Fragmentos do Núcleo nele."
+}
