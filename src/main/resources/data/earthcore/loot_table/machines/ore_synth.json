@@ -78,12 +78,6 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ores/quartz",
-          "expand": true,
-          "weight": 40
-        },
-        {
-          "type": "minecraft:tag",
           "name": "c:ores/osmium",
           "expand": true,
           "weight": 40
@@ -123,18 +117,6 @@
           "name": "earthcore:synth/allthemodium",
           "expand": true,
           "weight": 10
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "earthcore:synth/vibranium",
-          "expand": true,
-          "weight": 4
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "earthcore:synth/unobtainium",
-          "expand": true,
-          "weight": 1
         }
       ]
     }

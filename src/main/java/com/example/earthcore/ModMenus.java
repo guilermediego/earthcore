@@ -12,4 +12,16 @@ public class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<OreSynthesizerMenu>> ORE_SYNTHESIZER =
             MENUS.register("ore_synthesizer", () ->
                     IMenuTypeExtension.create((id, inventory, buf) -> new OreSynthesizerMenu(id, inventory, buf)));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<CoreGeneratorMenu>> CORE_GENERATOR =
+            MENUS.register("core_generator", () ->
+                    IMenuTypeExtension.create((id, inventory, buf) -> new CoreGeneratorMenu(id, inventory, buf)));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<GeothermalGeneratorMenu>> GEOTHERMAL_GENERATOR =
+            MENUS.register("geothermal_generator", () ->
+                    IMenuTypeExtension.create((id, inventory, buf) -> new GeothermalGeneratorMenu(id, inventory, buf)));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<LootExtractorMenu>> LOOT_EXTRACTOR =
+            MENUS.register("loot_extractor", () ->
+                    IMenuTypeExtension.create((id, inventory, buf) -> new LootExtractorMenu(id, inventory, buf)));
 }

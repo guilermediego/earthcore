@@ -14,9 +14,11 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public class OreSynthesizerMenu extends AbstractContainerMenu {
     private static final int SLOT_INPUT = 0;
     private static final int SLOT_ABRASIVE = 1;
-    private static final int PLAYER_START = 11;
-    private static final int HOTBAR_START = 38;
-    private static final int HOTBAR_END = 47;
+    private static final int SLOT_SPEED = 2;
+    private static final int SLOT_PRODUCTION = 3;
+    private static final int PLAYER_START = 13;
+    private static final int HOTBAR_START = 40;
+    private static final int HOTBAR_END = 49;
 
     private final ContainerLevelAccess access;
     private final ContainerData data;
@@ -40,10 +42,10 @@ public class OreSynthesizerMenu extends AbstractContainerMenu {
 
         addSlot(new SlotItemHandler(be.getInput(), 0, 46, 24));
         addSlot(new SlotItemHandler(be.getAbrasive(), 0, 46, 48));
+        addSlot(new UpgradeSlot(be.getUpgrades().getSlots(), 0, 66, 50, 0));
+        addSlot(new UpgradeSlot(be.getUpgrades().getSlots(), 1, 84, 50, 1));
         for (int i = 0; i < 9; i++) {
-            addSlot(new SlotItemHandler(be.getOutput(), i, 104 + (i % 3) * 18, 18 + (i / 3) * 18) {
-                @Override public boolean mayPlace(ItemStack stack) { return false; }
-            });
+            addSlot(new OutputSlot(be.getOutput(), i, 104 + (i % 3) * 18, 18 + (i / 3) * 18));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
@@ -79,6 +81,14 @@ public class OreSynthesizerMenu extends AbstractContainerMenu {
             }
         } else if (stack.is(ModItems.ABRASIVE.get())) {
             if (!moveItemStackTo(stack, SLOT_ABRASIVE, SLOT_ABRASIVE + 1, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (stack.is(ModItems.SPEED_UPGRADE.get())) {
+            if (!moveItemStackTo(stack, SLOT_SPEED, SLOT_SPEED + 1, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (stack.is(ModItems.PRODUCTION_UPGRADE.get())) {
+            if (!moveItemStackTo(stack, SLOT_PRODUCTION, SLOT_PRODUCTION + 1, false)) {
                 return ItemStack.EMPTY;
             }
         } else if (index < HOTBAR_START) {

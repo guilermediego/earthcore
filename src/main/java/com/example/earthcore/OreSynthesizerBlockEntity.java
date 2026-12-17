@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -39,7 +41,7 @@ public class OreSynthesizerBlockEntity extends BlockEntity implements Upgradeabl
     private static final int ENERGY_RECEIVE = 1000;      // FE/tick máximo de entrada
     private static final int BASE_ENERGY_PER_TICK = 40;  // FE/tick (x velocidade)
     private static final int ABRASIVE_USES = 8;          // fragmentos por unidade de abrasivo
-    private static final int ROLL_ATTEMPTS = 8;
+    private static final int ROLL_ATTEMPTS = 32;
 
     public static final int DATA_COUNT = 7;
     public static final int STATUS_IDLE = 0;
@@ -49,8 +51,21 @@ public class OreSynthesizerBlockEntity extends BlockEntity implements Upgradeabl
     public static final int STATUS_NO_ABRASIVE = 4;
     public static final int STATUS_OUTPUT_FULL = 5;
 
-    private static final ResourceKey<LootTable> ORE_TABLE = ResourceKey.create(
-            Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(EarthCore.MODID, "machines/ore_synth"));
+    // Uma tabela de sorteio por dimensão (data/earthcore/loot_table/machines/).
+    private static final ResourceKey<LootTable> TABLE_OVERWORLD = tableKey("ore_synth");
+    private static final ResourceKey<LootTable> TABLE_NETHER = tableKey("ore_synth_nether");
+    private static final ResourceKey<LootTable> TABLE_END = tableKey("ore_synth_end");
+
+    // Evita variantes duplicadas: nunca sai minério de ardósia, e minério do Nether só sai no Nether.
+    private static final TagKey<Item> DEEPSLATE_ORES =
+            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores_in_ground/deepslate"));
+    private static final TagKey<Item> NETHERRACK_ORES =
+            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:ores_in_ground/netherrack"));
+
+    private static ResourceKey<LootTable> tableKey(String name) {
+        return ResourceKey.create(Registries.LOOT_TABLE,
+                ResourceLocation.fromNamespaceAndPath(EarthCore.MODID, "machines/" + name));
+    }
 
     private final ItemStackHandler input = new ItemStackHandler(1) {
         @Override protected void onContentsChanged(int slot) { setChanged(); }
@@ -112,7 +127,7 @@ public class OreSynthesizerBlockEntity extends BlockEntity implements Upgradeabl
         }
     };
 
-    private final Upgrades upgrades = new Upgrades();
+    private final Upgrades upgrades = new Upgrades(this::setChanged);
     private int progress;
     private int abrasiveCharges;
     private ItemStack pending = ItemStack.EMPTY;
@@ -224,18 +239,29 @@ public class OreSynthesizerBlockEntity extends BlockEntity implements Upgradeabl
         be.setChanged();
     }
 
-    // Sorteia na tabela data/earthcore/loot_table/machines/ore_synth.json
+    // Sorteia na tabela da dimensão em que a máquina está.
     private ItemStack rollOre(ServerLevel level) {
-        LootTable table = level.getServer().reloadableRegistries().getLootTable(ORE_TABLE);
+        ResourceKey<Level> dimension = level.dimension();
+        ResourceKey<LootTable> key = dimension == Level.NETHER ? TABLE_NETHER
+                : dimension == Level.END ? TABLE_END : TABLE_OVERWORLD;
+        LootTable table = level.getServer().reloadableRegistries().getLootTable(key);
         LootParams params = new LootParams.Builder(level).create(LootContextParamSets.EMPTY);
         for (int i = 0; i < ROLL_ATTEMPTS; i++) {
             for (ItemStack stack : table.getRandomItems(params)) {
-                if (!stack.isEmpty()) {
+                if (!stack.isEmpty() && isAllowed(stack, dimension)) {
                     return stack;
                 }
             }
         }
         return ItemStack.EMPTY;
+    }
+
+    private static boolean isAllowed(ItemStack stack, ResourceKey<Level> dimension) {
+        if (stack.is(DEEPSLATE_ORES)) {
+            return false;
+        }
+        boolean netherOre = stack.is(NETHERRACK_ORES);
+        return dimension == Level.NETHER ? netherOre : !netherOre;
     }
 
     public void dropContents(Level level, BlockPos pos) {
@@ -259,7 +285,7 @@ public class OreSynthesizerBlockEntity extends BlockEntity implements Upgradeabl
         tag.put("Energy", energy.serializeNBT(registries));
         tag.putInt("Progress", progress);
         tag.putInt("AbrasiveCharges", abrasiveCharges);
-        upgrades.save(tag);
+        upgrades.save(tag, registries);
     }
 
     @Override
@@ -275,6 +301,6 @@ public class OreSynthesizerBlockEntity extends BlockEntity implements Upgradeabl
         }
         progress = tag.getInt("Progress");
         abrasiveCharges = tag.getInt("AbrasiveCharges");
-        upgrades.load(tag);
+        upgrades.load(tag, registries);
     }
 }

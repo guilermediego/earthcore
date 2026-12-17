@@ -16,4 +16,12 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OreSynthesizerBlockEntity>> ORE_SYNTHESIZER =
             BLOCK_ENTITIES.register("ore_synthesizer", () ->
                     BlockEntityType.Builder.of(OreSynthesizerBlockEntity::new, ModBlocks.ORE_SYNTHESIZER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeothermalGeneratorBlockEntity>> GEOTHERMAL_GENERATOR =
+            BLOCK_ENTITIES.register("geothermal_generator", () ->
+                    BlockEntityType.Builder.of(GeothermalGeneratorBlockEntity::new, ModBlocks.GEOTHERMAL_GENERATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LootExtractorBlockEntity>> LOOT_EXTRACTOR =
+            BLOCK_ENTITIES.register("loot_extractor", () ->
+                    BlockEntityType.Builder.of(LootExtractorBlockEntity::new, ModBlocks.LOOT_EXTRACTOR.get()).build(null));
 }
