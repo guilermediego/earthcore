@@ -22,6 +22,9 @@ public class ModItems {
     public static final DeferredItem<BlockItem> LOOT_EXTRACTOR_ITEM =
             ITEMS.registerSimpleBlockItem(ModBlocks.LOOT_EXTRACTOR);
 
+    public static final DeferredItem<BlockItem> CORE_REFINERY_ITEM =
+            ITEMS.registerSimpleBlockItem(ModBlocks.CORE_REFINERY);
+
     public static final DeferredItem<BlockItem> CORE_GATE_ITEM =
             ITEMS.registerSimpleBlockItem(ModBlocks.CORE_GATE);
 
@@ -43,4 +46,16 @@ public class ModItems {
 
     public static final DeferredItem<Item> MAGMA_HEART =
             ITEMS.registerSimpleItem("magma_heart", new Item.Properties().fireResistant());
+
+    public static final DeferredItem<Item> PARALLEL_UPGRADE =
+            ITEMS.registerSimpleItem("parallel_upgrade");
+
+    public static final DeferredItem<Item> REFINED_CORE_IRON =
+            ITEMS.registerSimpleItem("refined_core_iron", new Item.Properties().fireResistant());
+
+    public static final DeferredItem<Item> REFINED_CORE_NICKEL =
+            ITEMS.registerSimpleItem("refined_core_nickel", new Item.Properties().fireResistant());
+
+    public static final DeferredItem<Item> NIFE_INGOT =
+            ITEMS.registerSimpleItem("nife_ingot", new Item.Properties().fireResistant());
 }

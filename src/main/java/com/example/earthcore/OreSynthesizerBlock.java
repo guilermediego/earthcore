@@ -7,6 +7,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.item.Item;
+import java.util.List;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -109,7 +112,11 @@ public class OreSynthesizerBlock extends BaseEntityBlock {
         }
         if (player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof OreSynthesizerBlockEntity be) {
-            serverPlayer.openMenu(be, pos);
+            List<Item> compartments = be.compartments();
+            serverPlayer.openMenu(
+                    new SimpleMenuProvider((id, inventory, p) -> new OreSynthesizerMenu(id, inventory, be, compartments),
+                            be.getDisplayName()),
+                    buf -> OreSynthesizerMenu.writeExtra(buf, pos, be, compartments));
         }
         return InteractionResult.CONSUME;
     }

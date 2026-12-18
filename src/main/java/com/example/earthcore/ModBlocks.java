@@ -44,6 +44,15 @@ public class ModBlocks {
                     .strength(4.0f, 6.0f)
                     .requiresCorrectToolForDrops());
 
+    public static final DeferredBlock<CoreRefineryBlock> CORE_REFINERY = BLOCKS.registerBlock(
+            "core_refinery",
+            CoreRefineryBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(5.0f, 6.0f)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 6));
+
     // Bloco do fluido Liga de Ferro e Níquel
     public static final DeferredBlock<LiquidBlock> IRON_NICKEL_ALLOY = BLOCKS.register(
             "iron_nickel_alloy",

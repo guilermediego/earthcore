@@ -24,4 +24,8 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LootExtractorBlockEntity>> LOOT_EXTRACTOR =
             BLOCK_ENTITIES.register("loot_extractor", () ->
                     BlockEntityType.Builder.of(LootExtractorBlockEntity::new, ModBlocks.LOOT_EXTRACTOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreRefineryBlockEntity>> CORE_REFINERY =
+            BLOCK_ENTITIES.register("core_refinery", () ->
+                    BlockEntityType.Builder.of(CoreRefineryBlockEntity::new, ModBlocks.CORE_REFINERY.get()).build(null));
 }

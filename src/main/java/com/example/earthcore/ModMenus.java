@@ -24,4 +24,8 @@ public class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<LootExtractorMenu>> LOOT_EXTRACTOR =
             MENUS.register("loot_extractor", () ->
                     IMenuTypeExtension.create((id, inventory, buf) -> new LootExtractorMenu(id, inventory, buf)));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<CoreRefineryMenu>> CORE_REFINERY =
+            MENUS.register("core_refinery", () ->
+                    IMenuTypeExtension.create((id, inventory, buf) -> new CoreRefineryMenu(id, inventory, buf)));
 }

@@ -3,7 +3,7 @@ package com.example.earthcore;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-// Slot de upgrade. kind 0 = velocidade (azul), 1 = produção (verde).
+// Slot de upgrade. kind 0 = velocidade (azul), 1 = produção (verde), 2 = paralelo (roxo).
 public class UpgradeSlot extends SlotItemHandler {
     public final int kind;
 

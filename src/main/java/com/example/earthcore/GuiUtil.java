@@ -17,7 +17,7 @@ final class GuiUtil {
         for (Slot slot : menu.slots) {
             int border = 0xFF373737;
             if (slot instanceof UpgradeSlot upgrade) {
-                border = upgrade.kind == 0 ? 0xFF3A6FE0 : 0xFF3FB950;
+                border = upgrade.kind == 0 ? 0xFF3A6FE0 : upgrade.kind == 1 ? 0xFF3FB950 : 0xFF9B4FE0;
             }
             g.fill(x + slot.x - 1, y + slot.y - 1, x + slot.x + 17, y + slot.y + 17, border);
             g.fill(x + slot.x, y + slot.y, x + slot.x + 16, y + slot.y + 16, 0xFF8B8B8B);
