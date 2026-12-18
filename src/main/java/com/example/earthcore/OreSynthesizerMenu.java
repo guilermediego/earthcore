@@ -161,6 +161,8 @@ public class OreSynthesizerMenu extends AbstractContainerMenu {
         Item item = compartments.get(index).item();
         int max = item.getDefaultMaxStackSize();
         int wanted = (id & 1) == 1 ? be.count(item) : Math.min(max, be.count(item));
+        // Só retira o que cabe: no Criativo, Inventory.add apaga a sobra em vez de devolvê-la.
+        wanted = Math.min(wanted, roomFor(player.getInventory(), new ItemStack(item)));
         while (wanted > 0) {
             int n = Math.min(wanted, max);
             ItemStack stack = new ItemStack(item, be.extract(item, n, true));
@@ -174,6 +176,18 @@ public class OreSynthesizerMenu extends AbstractContainerMenu {
             if (moved < before) break;
         }
         return true;
+    }
+
+    private static int roomFor(Inventory inventory, ItemStack stack) {
+        int room = 0;
+        for (ItemStack slot : inventory.items) {
+            if (slot.isEmpty()) {
+                room += Math.min(stack.getMaxStackSize(), inventory.getMaxStackSize());
+            } else if (ItemStack.isSameItemSameComponents(slot, stack)) {
+                room += Math.max(0, Math.min(slot.getMaxStackSize(), inventory.getMaxStackSize()) - slot.getCount());
+            }
+        }
+        return room;
     }
 
     @Override
