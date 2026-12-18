@@ -218,14 +218,8 @@ public class CoreRefineryBlockEntity extends BlockEntity implements UpgradeableM
         }
         Optional<RecipeHolder<CoreRefineryRecipe>> found = be.findRecipe(level);
         if (found.isEmpty()) {
+            // Pausa: o progresso fica guardado e continua se a mesma receita voltar a ser válida.
             be.status = be.input.getStackInSlot(0).isEmpty() ? STATUS_NO_INGREDIENT : STATUS_NO_RECIPE;
-            be.currentRecipe = null;
-            be.currentTicks = 0;
-            be.currentEnergy = 0;
-            if (be.progress != 0) {
-                be.progress = 0;
-                be.setChanged();
-            }
             return;
         }
         RecipeHolder<CoreRefineryRecipe> holder = found.get();

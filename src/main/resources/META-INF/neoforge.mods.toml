@@ -25,6 +25,6 @@ side="BOTH"
 [[dependencies.earthcore]]
 modId="jei"
 type="optional"
-versionRange="[19.0,)"
+versionRange="[19.27,)"
 ordering="NONE"
 side="CLIENT"
