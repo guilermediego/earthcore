@@ -111,6 +111,7 @@ public class CoreRefineryMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         }
 
+        be.setChanged();
         if (stack.isEmpty()) {
             slot.setByPlayer(ItemStack.EMPTY);
         } else {

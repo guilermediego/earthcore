@@ -217,6 +217,7 @@ public class OreSynthesizerMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
         }
 
+        be.setChanged();
         if (stack.isEmpty()) {
             slot.setByPlayer(ItemStack.EMPTY);
         } else {
