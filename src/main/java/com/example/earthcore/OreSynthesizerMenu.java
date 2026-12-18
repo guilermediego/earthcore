@@ -180,6 +180,11 @@ public class OreSynthesizerMenu extends AbstractContainerMenu {
 
     private static int roomFor(Inventory inventory, ItemStack stack) {
         int room = 0;
+        for (ItemStack slot : inventory.offhand) {
+            if (ItemStack.isSameItemSameComponents(slot, stack)) {
+                room += Math.max(0, Math.min(slot.getMaxStackSize(), inventory.getMaxStackSize()) - slot.getCount());
+            }
+        }
         for (ItemStack slot : inventory.items) {
             if (slot.isEmpty()) {
                 room += Math.min(stack.getMaxStackSize(), inventory.getMaxStackSize());
