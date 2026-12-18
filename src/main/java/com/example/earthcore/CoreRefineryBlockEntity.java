@@ -78,9 +78,14 @@ public class CoreRefineryBlockEntity extends BlockEntity implements UpgradeableM
         @Override public FluidStack drain(int maxDrain, FluidAction action) { return FluidStack.EMPTY; }
     };
 
-    private static class MachineEnergy extends EnergyStorage {
+    private class MachineEnergy extends EnergyStorage {
         MachineEnergy(int capacity, int maxReceive) { super(capacity, maxReceive, 0); }
         void consume(int amount) { energy = Math.max(0, energy - amount); }
+        @Override public int receiveEnergy(int toReceive, boolean simulate) {
+            int received = super.receiveEnergy(toReceive, simulate);
+            if (received > 0 && !simulate) setChanged();
+            return received;
+        }
     }
 
     private final MachineEnergy energy = new MachineEnergy(ENERGY_CAPACITY, ENERGY_RECEIVE);
