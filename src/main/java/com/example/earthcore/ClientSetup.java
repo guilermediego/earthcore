@@ -17,6 +17,7 @@ public class ClientSetup {
         event.register(ModMenus.CORE_GENERATOR.get(), CoreGeneratorScreen::new);
         event.register(ModMenus.GEOTHERMAL_GENERATOR.get(), GeothermalGeneratorScreen::new);
         event.register(ModMenus.LOOT_EXTRACTOR.get(), LootExtractorScreen::new);
+        event.register(ModMenus.CORE_REFINERY.get(), CoreRefineryScreen::new);
     }
 
     @SubscribeEvent

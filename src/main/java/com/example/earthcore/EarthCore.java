@@ -18,6 +18,8 @@ public class EarthCore {
         ModMenus.MENUS.register(modBus);
         ModFluids.FLUID_TYPES.register(modBus);
         ModFluids.FLUIDS.register(modBus);
+        ModRecipes.RECIPE_TYPES.register(modBus);
+        ModRecipes.RECIPE_SERIALIZERS.register(modBus);
         modBus.addListener(this::registerCapabilities);
         modBus.addListener(this::addCreative);
     }
@@ -52,6 +54,18 @@ public class EarthCore {
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.LOOT_EXTRACTOR.get(),
                 (be, side) -> be.getAutomationHandler());
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.CORE_REFINERY.get(),
+                (be, side) -> be.getAutomationHandler());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.CORE_REFINERY.get(),
+                (be, side) -> be.getEnergy());
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.CORE_REFINERY.get(),
+                (be, side) -> be.getFluidHandler());
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -60,6 +74,7 @@ public class EarthCore {
             event.accept(ModItems.ORE_SYNTHESIZER_ITEM.get());
             event.accept(ModItems.GEOTHERMAL_GENERATOR_ITEM.get());
             event.accept(ModItems.LOOT_EXTRACTOR_ITEM.get());
+            event.accept(ModItems.CORE_REFINERY_ITEM.get());
             event.accept(ModItems.CORE_GATE_ITEM.get());
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
@@ -69,6 +84,10 @@ public class EarthCore {
             event.accept(ModItems.IRON_NICKEL_ALLOY_BUCKET.get());
             event.accept(ModItems.SPEED_UPGRADE.get());
             event.accept(ModItems.PRODUCTION_UPGRADE.get());
+            event.accept(ModItems.PARALLEL_UPGRADE.get());
+            event.accept(ModItems.REFINED_CORE_IRON.get());
+            event.accept(ModItems.REFINED_CORE_NICKEL.get());
+            event.accept(ModItems.NIFE_INGOT.get());
         }
     }
 }
